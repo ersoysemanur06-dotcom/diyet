@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diyet Programı Oluşturucu</title>
+    <meta name="description" content="Hedefine göre kalori, makro ve örnek günlük menü oluşturan basit diyet programı aracı." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+    <header class="container header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">DP</div>
+        <div>
+          <div class="title">Diyet Programı Oluşturucu</div>
+          <div class="subtitle">Kalori + makro + örnek günlük menü (bilgilendirme amaçlı)</div>
+        </div>
+      </div>
+      <div class="chip" id="todayChip"></div>
+    </header>
+
+    <main class="container grid">
+      <section class="card">
+        <h2>Bilgilerin</h2>
+        <p class="muted">Bu araç bir sağlık hizmeti değildir. Hastalığın/ilaçların varsa diyetisyen & doktora danış.</p>
+
+        <form id="form" class="form" autocomplete="off">
+          <div class="row">
+            <label class="field">
+              <span>Cinsiyet</span>
+              <select id="sex" required>
+                <option value="male">Erkek</option>
+                <option value="female">Kadın</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Yaş</span>
+              <input id="age" type="number" min="14" max="90" value="28" required />
+            </label>
+          </div>
+
+          <div class="row">
+            <label class="field">
+              <span>Boy (cm)</span>
+              <input id="heightCm" type="number" min="120" max="220" value="172" required />
+            </label>
+            <label class="field">
+              <span>Kilo (kg)</span>
+              <input id="weightKg" type="number" min="35" max="220" value="72" required />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Aktivite düzeyi</span>
+            <select id="activity" required>
+              <option value="1.2">Sedanter (çok az hareket)</option>
+              <option value="1.375">Hafif (haftada 1-3 gün)</option>
+              <option value="1.55" selected>Orta (haftada 3-5 gün)</option>
+              <option value="1.725">Yüksek (haftada 6-7 gün)</option>
+              <option value="1.9">Çok yüksek (ağır iş + antrenman)</option>
+            </select>
+          </label>
+
+          <div class="row">
+            <label class="field">
+              <span>Hedef</span>
+              <select id="goal" required>
+                <option value="lose">Kilo ver</option>
+                <option value="maintain" selected>Koru</option>
+                <option value="gain">Kilo al</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Hedef hızı</span>
+              <select id="pace" required>
+                <option value="slow">Yavaş</option>
+                <option value="normal" selected>Normal</option>
+                <option value="fast">Hızlı</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Beslenme tercihi</span>
+            <select id="preference" required>
+              <option value="omnivore" selected>Karışık</option>
+              <option value="vegetarian">Vejetaryen</option>
+              <option value="noPork">Domuz eti yok</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Öğün sayısı</span>
+            <div class="segmented" role="group" aria-label="Öğün sayısı">
+              <button type="button" class="seg" data-meals="3">3</button>
+              <button type="button" class="seg active" data-meals="4">4</button>
+              <button type="button" class="seg" data-meals="5">5</button>
+            </div>
+            <input id="meals" type="hidden" value="4" />
+          </label>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Programı Oluştur</button>
+            <button class="btn" type="button" id="fillExample">Örnek Doldur</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="resultHeader">
+          <h2>Sonuç</h2>
+          <div class="small muted" id="calcMeta"></div>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpiLabel">Günlük Kalori</div>
+            <div class="kpiValue" id="kpiCalories">—</div>
+            <div class="kpiHint muted" id="kpiCaloriesHint"></div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Protein</div>
+            <div class="kpiValue" id="kpiProtein">—</div>
+            <div class="kpiHint muted" id="kpiProteinHint"></div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Karbonhidrat</div>
+            <div class="kpiValue" id="kpiCarb">—</div>
+            <div class="kpiHint muted" id="kpiCarbHint"></div>
+          </div>
+          <div class="kpi">
+            <div class="kpiLabel">Yağ</div>
+            <div class="kpiValue" id="kpiFat">—</div>
+            <div class="kpiHint muted" id="kpiFatHint"></div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h3>Örnek Günlük Menü</h3>
+        <p class="muted">Porsiyonlar yaklaşık değerlerdir; amaç hedef kaloriyi ve makroları yakalamaktır.</p>
+        <div id="menu" class="menu"></div>
+
+        <details class="tips">
+          <summary>Pratik ipuçları</summary>
+          <ul>
+            <li><strong>Su:</strong> Gün içinde 2–2.5 L hedefle (aktifsen artır).</li>
+            <li><strong>Lif:</strong> Her öğünde sebze/yeşillik ekle.</li>
+            <li><strong>Protein:</strong> Her öğünde protein kaynağı bulunsun.</li>
+            <li><strong>Uyku:</strong> 7–9 saat, iştah kontrolünü ciddi etkiler.</li>
+            <li><strong>Esneklik:</strong> Haftalık ortalamayı tutturmak günlük mükemmellikten daha önemli.</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <div class="muted">
+        Not: Bu araç <strong>bilgilendirme amaçlıdır</strong>. Hamilelik, diyabet, böbrek hastalığı, yeme bozukluğu vb. durumlarda profesyonel destek al.
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
